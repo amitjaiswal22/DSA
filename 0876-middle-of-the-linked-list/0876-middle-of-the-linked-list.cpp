@@ -15,7 +15,7 @@ public:
             return head;
         ListNode* slow=head;
         ListNode* fast=head;
-        while(slow!=nullptr&&fast!=nullptr&&fast->next!=nullptr) {
+        while(fast!=nullptr&&fast->next!=nullptr) {
               slow=slow->next;
               fast=fast->next->next;
         }   
