@@ -1,77 +1,49 @@
-
+/**
+ * Definition for a binary tree node.
+ * struct TreeNode {
+ *     int val;
+ *     TreeNode *left;
+ *     TreeNode *right;
+ *     TreeNode() : val(0), left(nullptr), right(nullptr) {}
+ *     TreeNode(int x) : val(x), left(nullptr), right(nullptr) {}
+ *     TreeNode(int x, TreeNode *left, TreeNode *right) : val(x), left(left), right(right) {}
+ * };
+ */
 class Solution {
 public:
-
-    void serialize(TreeNode* root, string& s) {
-        if (!root) {
-            s += "|#|";
-            return;
-        }
-
-        s += "|" + to_string(root->val) + "|";
-
-        serialize(root->left, s);
-        serialize(root->right, s);
-    }
-
-    vector<int> buildLPS(string& p) {
-        int n = p.size();
-        vector<int> lps(n, 0);
-
-        int len = 0;
-
-        for (int i = 1; i < n;) {
-            if (p[i] == p[len]) {
-                len++;
-                lps[i] = len;
-                i++;
-            }
-            else if (len > 0) {
-                len = lps[len - 1];
-            }
-            else {
-                i++;
-            }
-        }
-
-        return lps;
-    }
-
-    bool kmp(string& text, string& pattern) {
-        if (pattern.empty())
+    bool isIdentical(TreeNode* root, TreeNode* subroot){
+        if(root==NULL && subroot==NULL){
             return true;
+        }else if(root==NULL || subroot==NULL){
+            return false;
+        }
+        if(root->val!=subroot->val){
+            return false;
+        }
 
-        vector<int> lps = buildLPS(pattern);
+        return isIdentical(root->left, subroot->left) && isIdentical(root->right, subroot->right);
+    }
+    bool isSubtree(TreeNode* root, TreeNode* subroot) {
 
-        int i = 0, j = 0;
-
-        while (i < text.size()) {
-
-            if (text[i] == pattern[j]) {
-                i++;
-                j++;
-            }
-
-            if (j == pattern.size())
+        if(root==NULL && subroot==NULL){
+            return true;
+        }    
+        else if(root== NULL || subroot==NULL){
+            return false;
+        }
+        if(root->val == subroot->val){
+            if(isIdentical(root,subroot)){
                 return true;
-
-            if (i < text.size() && text[i] != pattern[j]) {
-                if (j > 0)
-                    j = lps[j - 1];
-                else
-                    i++;
             }
         }
 
-        return false;
-    }
+       int isLeft = isSubtree(root->left,subroot);
 
-    bool isSubtree(TreeNode* root, TreeNode* subRoot) {
-        string s1 = "", s2 = "";
+       if(!isLeft){
+          return isSubtree(root->right, subroot);
+       }
 
-        serialize(root, s1);
-        serialize(subRoot, s2);
+       return true;
 
-        return kmp(s1, s2);
     }
 };
