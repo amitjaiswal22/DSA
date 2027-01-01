@@ -18,7 +18,7 @@ public:int ans=0;
         if(root->left==nullptr&&root->right==nullptr){
             if((num&(num-1))==0)
                ans++;
-              return ;  
+              
         }
         solve(root->left,num);
         solve(root->right,num);
