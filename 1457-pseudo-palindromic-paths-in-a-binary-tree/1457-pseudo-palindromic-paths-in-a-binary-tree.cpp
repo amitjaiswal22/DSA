@@ -11,29 +11,22 @@
  */
 class Solution {
 public:int ans=0;
-    void solve(TreeNode* root,vector<int>&num){
+    void solve(TreeNode* root,int num){
         if(root==nullptr)
             return ;
-        num[root->val]+=1;
+        num^=(1<<root->val);
         if(root->left==nullptr&&root->right==nullptr){
-            int t=0;
-            for(int i=0;i<=9;i++){
-                  if(num[i]%2){
-                      t+=1;
-                  }
-
-            }
-            if(t<=1)
-                ans++;
-                
+            if((num&(num-1))==0)
+               ans++;
+              return ;  
         }
         solve(root->left,num);
         solve(root->right,num);
-        num[root->val]-=1;    
+          
     }
     int pseudoPalindromicPaths (TreeNode* root) {
        vector<int>num(10,0);
-       solve(root,num);
+       solve(root,0);
        return ans; 
     }
 };
