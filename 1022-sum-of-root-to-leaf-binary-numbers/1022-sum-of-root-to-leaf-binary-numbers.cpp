@@ -17,8 +17,7 @@ public:vector<string>ans;
          s+=root->val+'0';
          if(root->left==nullptr&& root->right==nullptr){
                  ans.push_back(s);
-                   s.pop_back();
-                 return ;
+                 
          }   
          solve(root->left, s);
          solve(root->right,s);
