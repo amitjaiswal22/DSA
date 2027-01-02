@@ -61,7 +61,8 @@ public:
                     groupIndegree[group[i]]++;
                 }
             }
-        } vector<int> groupOrder =
+        }
+         vector<int> groupOrder =
             topoSort(groupGraph, groupIndegree);
 
         if(groupOrder.empty() && m > 0)
